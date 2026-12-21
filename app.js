@@ -100,12 +100,15 @@
   }, crumbs([["Home", "/"], ["Customize", "/customize"], ...(p.cat ? [[p.cat, "/category/" + slug(p.cat)]] : []), [p.name, url]])] });
 
   /* ---------- cards ---------- */
-  const card = (p, tag) => `<a class="prod" href="${pUrl(p)}"><div class="ph">${pic(p, catIcon(p.cat))}</div><div class="in">
-    <span class="tag">${p.stock === "out" ? "Out of stock" : esc(tag || p.cat || customLabel(p.custom))}</span><h3>${esc(p.name)}</h3><span class="price">${price(p)}</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a>`;
-  const rCard = r => `<a class="prod" href="${rUrl(r)}"><div class="ph">${r.gallery && r.gallery[0] ? tImg(r.gallery[0], `${r.name} ${kindOf(r).toLowerCase()}`) : byId(r.box) ? boxSvg(byId(r.box), r.items) : icon("box")}</div><div class="in">
-    <span class="tag">${esc(kindOf(r))}</span><h3>${esc(r.name)}</h3><p class="muted" style="font-size:.88rem;margin:0">${esc(r.short || (rParts(r).length ? [...new Set(rParts(r).map(x => x.name))].join(", ") : (r.desc || "")))}</p>
-    <span class="price">${rPrice(r)}</span><span class="btn sm" style="margin-top:auto">View</span></div></a>`;
+  const card = (p, tag) => `<a class="prod${p.stock === "out" ? " is-out" : ""}" href="${pUrl(p)}" data-q="${esc((p.name + " " + (p.cat || "") + " " + (p.tags || "") + " " + customLabel(p.custom)).toLowerCase())}"><div class="ph">${pic(p, catIcon(p.cat))}${p.stock === "out" ? `<span class="badge out">Out of stock</span>` : p.custom && p.custom !== "none" ? `<span class="badge">${esc(customLabel(p.custom))}</span>` : ""}${p.gallery && p.gallery.length > 1 ? `<span class="pcount" aria-hidden="true">${p.gallery.length} photos</span>` : ""}</div><div class="in">
+    <span class="tag">${esc(tag || p.cat || customLabel(p.custom))}</span><h3>${esc(p.name)}</h3>
+    <div class="prod-foot"><span class="price">${price(p)}</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a>`;
+  const rCard = r => {
+    const blurb = r.short || r.desc || (rParts(r).length ? [...new Set(rParts(r).map(x => x.name))].join(", ") : "");
+    return `<a class="prod rcard" href="${rUrl(r)}"><div class="ph">${r.gallery && r.gallery[0] ? tImg(r.gallery[0], `${r.name} ${kindOf(r).toLowerCase()}`) : byId(r.box) ? boxSvg(byId(r.box), r.items) : icon("box")}<span class="badge">Ready to gift</span>${r.gallery && r.gallery.length > 1 ? `<span class="pcount" aria-hidden="true">${r.gallery.length} photos</span>` : ""}</div><div class="in">
+    <span class="tag">${esc(kindOf(r))}</span><h3>${esc(r.name)}</h3>${blurb ? `<p class="desc">${esc(blurb)}</p>` : ""}
+    <div class="prod-foot"><span class="price">${rPrice(r)}</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a>`;
+  };
   const loading = () => `<p class="muted">${loadErr || "Loading…"}</p>`;
 
   /* ---------- box drawing (top view, items inside) ---------- */
@@ -136,7 +139,6 @@
       meta("Gift Haveli — Customized Gifts & Gift Boxes in Lahore, Pakistan",
         "Customized gifts and gift boxes from Lahore: name jewellery, photo frames, lamps and Nikkah gifts. Delivery all over Pakistan, overseas orders welcome.", "/",
         { "@context": "https://schema.org", "@type": "WebSite", name: "Gift Haveli", alternateName: ["GiftHaveli", "Gift Haweli"], url: SITE + "/" });
-      const featured = D.products.filter(p => /box/i.test(p.cat));
       return `
       <section class="hero"><div class="hero-bg"></div>
         <div class="wrap">
@@ -147,16 +149,16 @@
         </div>
       </section>
       <section class="block"><div class="wrap">
-        <p class="eyebrow">Ready to order</p><h2>Gift Boxes</h2>
-        <p class="muted" style="max-width:60ch">Gift boxes, already put together. Just order and we deliver.</p>
+        <div class="sec-head"><div><p class="eyebrow">Ready to order</p><h2>Gift Boxes</h2>
+        <p class="muted" style="max-width:60ch;margin:0">Gift boxes, already put together. Just order and we deliver.</p></div>
+        <a class="btn ghost sm" href="/gift-boxes">See all gift boxes →</a></div>
         <div class="grid prods" style="margin-top:26px">${ready || D.products.length ? readyList().map(rCard).join("") : loading()}</div>
-        <p style="margin-top:22px"><a class="btn" href="/gift-boxes">See all gift boxes</a></p>
         ${CUSTOM_NOTE()}
       </div></section>
       <section class="block" style="padding-top:0"><div class="wrap">
         <div class="two-cats">
           <a class="big-cat" href="/gift-boxes"><img src="/hero-hamper.jpg" alt="Premium gift box with gold ribbon" loading="lazy" decoding="async"><span><b>Gift Boxes</b><small>Ready to order, delivered</small></span></a>
-          <a class="big-cat" href="/customize"><img src="/p/g/GH-062-5.jpg" alt="Customized 3D illusion lamp with a name" loading="lazy" style="object-position:center 15%"><span><b>Customized Gifts</b><small>Made with their name or photo</small></span></a>
+          <a class="big-cat" href="/customize"><img src="/p/g/GH-062-5.jpg" alt="Customized 3D illusion lamp with a name" loading="lazy" decoding="async" style="object-position:center 22%"><span><b>Customized Gifts</b><small>Made with their name or photo</small></span></a>
         </div>
       </div></section>
       <section class="block" style="padding-top:0"><div class="wrap">
@@ -185,8 +187,13 @@
         c ? "/category/" + cat : "/customize", { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", name }, crumbs([["Home", "/"], ["Customize", "/customize"], ...(c ? [[c.name, "/category/" + cat]] : [])])] });
       return `<section class="page-head"><div class="wrap"><p class="eyebrow">Customize</p><h1>${esc(c ? (CAT_SEO[c.name] ? c.name : "Customized " + c.name) : name)}</h1><p class="muted" style="max-width:62ch">${esc(c ? cs[2] : "Personalised gifts made with their name or photo. You choose the gift, we confirm the design with you on WhatsApp, and we deliver it anywhere in Pakistan.")}</p>${ready ? "" : `<p class="note">${loadErr || "Loading gifts…"}</p>`}</div></section>
       <section style="padding-bottom:70px"><div class="wrap">
+        <div class="shop-tools">
+          <div class="search-wrap"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg><input type="search" id="shopSearch" placeholder="Search mugs, lockets, lamps, Nikkah…" aria-label="Search customized gifts" autocomplete="off"></div>
+          <span class="muted shop-count" id="shopCount">${list.length} gift${list.length === 1 ? "" : "s"}</span>
+        </div>
         <nav class="tabs" aria-label="Categories"><a class="tab ${cat === "all" ? "on" : ""}" href="/customize">All</a>${D.categories.map(x => `<a class="tab ${cat === x.id ? "on" : ""}" href="/category/${x.id}">${esc(x.name)}</a>`).join("")}</nav>
-        <div class="grid prods">${list.map(p => card(p)).join("")}</div>
+        <div class="grid prods" id="prodGrid">${list.map(p => card(p)).join("")}</div>
+        <div class="empty-search" id="emptySearch" hidden><p class="muted">No gifts matched your search.</p><button class="btn sm ghost" type="button" id="clearSearch">Show all gifts</button></div>
       </div></section>`;
     },
 
@@ -198,11 +205,11 @@
       const g = (p.gallery || []).length ? p.gallery : [];
       const custom = p.custom !== "none";
       return `<section class="pdp"><div class="wrap">
-        <nav class="crumbs"><a href="/">Home</a> / <a href="/customize">Customize</a>${p.cat && D.categories.some(c => c.name === p.cat) ? ` / <a href="/category/${slug(p.cat)}">${esc(p.cat)}</a>` : ""}</nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/customize">Customize</a>${p.cat && D.categories.some(c => c.name === p.cat) ? ` / <a href="/category/${slug(p.cat)}">${esc(p.cat)}</a>` : ""}</nav>
         <div class="pdp-grid">
           <div class="gal">
             <div class="gal-main">${g.length ? `<img id="galMain" src="${src(g[0], 1200)}" alt="${esc(p.name)}${custom ? " customized by Gift Haveli" : ""}">` : icon(catIcon(p.cat), "big")}</div>
-            ${g.length > 1 ? `<div class="gal-thumbs">${g.map((x, i) => `<button class="${i ? "" : "on"}" data-g="${esc(src(x, 1200))}" aria-label="Photo ${i + 1}">${tImg(x, `${p.name} photo ${i + 1}`)}</button>`).join("")}</div>` : ""}
+            ${g.length > 1 ? `<div class="gal-thumbs">${g.map((x, i) => `<button type="button" class="${i ? "" : "on"}" data-g="${esc(src(x, 1200))}" aria-label="Photo ${i + 1}">${tImg(x, `${p.name} photo ${i + 1}`)}</button>`).join("")}</div>` : ""}
           </div>
           <div class="pdp-info">
             <span class="tag">${esc(p.cat || "")}</span><h1>${esc(p.name)}</h1>
@@ -214,7 +221,7 @@
               ${p.custom === "text" || p.custom === "both" ? `<div class="field"><label for="tx">Name or short text</label><input id="tx" maxlength="30" placeholder="e.g. Ayesha"></div>` : ""}
               ${p.custom === "photo" || p.custom === "both" ? `<div class="field"><label for="ph">Photo (optional)</label><input type="file" id="ph" accept="image/*"><span class="warn" id="pw"></span></div>` : ""}
               <p class="muted" style="font-size:.85rem;margin:6px 0 0">We use these only to make your gift. You can also send them on WhatsApp. We confirm the design with you before we make it.</p></div>` : ""}
-            <div class="actions" style="margin-top:16px">${p.stock === "out" ? `<button class="btn" disabled>Out of stock</button>` : `<button class="btn" id="addP">Add to basket</button>`}
+            <div class="actions pdp-actions" style="margin-top:16px">${p.stock === "out" ? `<button class="btn" type="button" disabled>Out of stock</button>` : `<button class="btn" type="button" id="addP">Add to basket</button>`}
               <a class="btn ghost" target="_blank" rel="noopener" id="waP" href="${askWa(`Assalam o Alaikum Gift Haveli 🎁, I want to order ${p.name} (${p.id}).`)}">Order on WhatsApp</a></div>
             ${deliveryLine()}
             <ul class="perks"><li>Delivery all over Pakistan</li><li>Overseas orders welcome</li><li>Final price confirmed on WhatsApp</li></ul>
@@ -238,20 +245,21 @@
       const r = readyList().find(x => rslug(x) === rest[0]);
       if (!r) return ready ? notFound() : `<section class="page-head"><div class="wrap">${loading()}</div></section>`;
       const box = byId(r.box), parts = rParts(r), url = rUrl(r), t = rTotal(r), kd = kindOf(r);
+      const isShopProduct = x => D.products.some(p => p.id === x.id);
       meta(r.seoTitle || `${r.name} ${kd} | Gift Haveli Pakistan`, (r.seoDesc || r.short || r.desc || `${r.name} gift box with ${parts.map(x => x.name).join(", ")}.`).slice(0, 160), url,
-        { "@context": "https://schema.org", "@graph": [{ "@type": "Product", name: r.name + " " + kd, sku: r.id, description: r.desc || r.short, brand: { "@type": "Brand", name: "Gift Haveli" }, image: (r.gallery || []).map(g => SITE + src(g)),
+        { "@context": "https://schema.org", "@graph": [{ "@type": "Product", name: r.name + " " + kd, sku: r.id, description: r.desc || r.short, brand: { "@type": "Brand", name: "Gift Haveli" }, image: (r.gallery || []).map(g => { const u = src(g); return u.startsWith("http") ? u : SITE + u; }),
           ...(t ? { offers: { "@type": "AggregateOffer", priceCurrency: "PKR", lowPrice: t, highPrice: rTo(r) || t, offerCount: 1, availability: "https://schema.org/InStock", url: SITE + url } } : {}) }, crumbs([["Home", "/"], ["Gift Boxes", "/gift-boxes"], [r.name, url]])] }, r.gallery && r.gallery[0] ? src(r.gallery[0]) : "");
       const g = r.gallery || [];
-      return `<section class="pdp"><div class="wrap"><nav class="crumbs"><a href="/">Home</a> / <a href="/gift-boxes">Gift Boxes</a></nav>
+      return `<section class="pdp"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/gift-boxes">Gift Boxes</a></nav>
         <div class="pdp-grid">
           <div class="gal"><div class="gal-main">${g.length ? `<img id="galMain" src="${src(g[0], 1200)}" alt="${esc(r.name)} ${kd.toLowerCase()}">` : box ? boxSvg(box, r.items) : icon("box")}</div>
-            <div class="gal-thumbs">${g.map((x, i) => `<button class="${i ? "" : "on"}" data-g="${esc(src(x, 1200))}" aria-label="Photo ${i + 1}">${tImg(x, `${r.name} ${kd.toLowerCase()} photo ${i + 1}`)}</button>`).join("")}</div></div>
+            ${g.length > 1 ? `<div class="gal-thumbs">${g.map((x, i) => `<button type="button" class="${i ? "" : "on"}" data-g="${esc(src(x, 1200))}" aria-label="Photo ${i + 1}">${tImg(x, `${r.name} ${kd.toLowerCase()} photo ${i + 1}`)}</button>`).join("")}</div>` : ""}</div>
           <div class="pdp-info"><span class="tag">${esc(kd)}</span><h1>${esc(r.name)}</h1><p class="price big">${rPrice(r)}</p>${REF_NOTE}
             ${r.short ? `<p class="lead">${esc(r.short)}</p>` : ""}${String(r.desc || "").split(/\n+/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("")}
             ${parts.length ? `<h3 style="margin-top:18px">What's inside</h3>
-            <div class="inside">${[...(box ? [box] : []), ...new Set(parts)].map(x => `<a href="${pUrl(x)}">${pic(x, x.icon || catIcon(x.cat))}<span>${esc(x.name)}</span></a>`).join("")}</div>` : ""}
+            <div class="inside">${[...(box ? [box] : []), ...new Set(parts)].map(x => isShopProduct(x) ? `<a href="${pUrl(x)}">${pic(x, x.icon || catIcon(x.cat))}<span>${esc(x.name)}</span></a>` : `<div class="inside-item">${pic(x, x.icon || catIcon(x.cat))}<span>${esc(x.name)}</span></div>`).join("")}</div>` : ""}
             <div class="field" style="margin-top:14px"><label for="rbText">Message for the card (optional)</label><input id="rbText" maxlength="60" placeholder="e.g. Happy Birthday Ammi"></div>
-            <div class="actions"><button class="btn" id="addR" data-r="${esc(r.id)}">Add to basket</button><a class="btn ghost" target="_blank" rel="noopener" href="${askWa(`Assalam o Alaikum Gift Haveli 🎁, I want to order ${r.name} (${r.id}).`)}">Order on WhatsApp</a></div>
+            <div class="actions pdp-actions"><button class="btn" type="button" id="addR" data-r="${esc(r.id)}">Add to basket</button><a class="btn ghost" target="_blank" rel="noopener" id="waR" href="${askWa(`Assalam o Alaikum Gift Haveli 🎁, I want to order ${r.name} (${r.id}).`)}">Order on WhatsApp</a></div>
             ${deliveryLine()}
             <ul class="perks"><li>Delivery all over Pakistan</li><li>Overseas orders welcome</li><li>Final price confirmed on WhatsApp</li></ul>
           </div></div></div></section>`;
@@ -262,7 +270,7 @@
         meta("Make Your Own Gift Box — Customized Gift Boxes in Pakistan | Gift Haveli", "Pick a gift box, fill it with chocolates, flowers, perfumes and customized items, add a message, and we deliver all over Pakistan.", "/build",
           { "@context": "https://schema.org", "@graph": [crumbs([["Home", "/"], ["Build a box", "/build"]])] });
         return `<section class="page-head"><div class="wrap"><p class="eyebrow">Make your box · Step 1</p><h1>Choose your box</h1><p class="muted">Pick a box. Next, you fill it with the things they love. Every box has space: small items use 1, medium items 2 and large items 4.</p></div></section>
-        <section style="padding-bottom:70px"><div class="wrap"><div class="grid prods">${D.boxes.length ? D.boxes.map(b => `<a class="prod" href="${bUrl(b)}"><div class="ph">${pic(b, "box")}</div><div class="in"><span class="tag">${esc(b.size ? b.size + " in · " : "")}Space ${capOf(b)}</span><h3>${esc(b.name)}</h3><span class="price">${price(b)}</span><span class="btn sm" style="margin-top:auto">Choose this box</span></div></a>`).join("") : loading()}</div></div></section>`;
+        <section style="padding-bottom:70px"><div class="wrap"><div class="grid prods">${D.boxes.length ? D.boxes.map(b => `<a class="prod" href="${bUrl(b)}"><div class="ph">${pic(b, "box")}</div><div class="in"><span class="tag">${esc(b.size ? b.size + " in · " : "")}Space ${capOf(b)}</span><h3>${esc(b.name)}</h3><div class="prod-foot"><span class="price">${price(b)}</span><span class="go-cta" aria-hidden="true">Choose →</span></div></div></a>`).join("") : loading()}</div></div></section>`;
       }
       const box = D.boxes.find(b => pslug(b) === rest[0]);
       if (!box) return ready ? notFound() : `<section class="page-head"><div class="wrap">${loading()}</div></section>`;
@@ -297,7 +305,7 @@
       const cities = (D.rates || []).filter(r => !/^other/i.test(r.city)).map(r => r.city);
       return `<section class="page-head"><div class="wrap"><p class="eyebrow">Your basket</p><h1>${c.length ? "Checkout" : "Your basket"}</h1></div></section>
       <section style="padding-bottom:70px"><div class="wrap grid two checkout">
-        <div>${c.length ? c.map((i, n) => `<div class="line"><div><b>${esc(i.name)}</b><br><small class="muted">${esc(i.detail || "")}${i.hasPhoto && !photos[i.uid] ? ` <span class="warn">Photo lost after page reload — remove and add again.</span>` : ""}</small></div><div class="nowrap">${rg(i.price, i.priceTo)} <button class="btn sm ghost" data-del="${n}">Remove</button></div></div>`).join("") : `<p class="muted">Your basket is empty. <a href="/boxes">See gift boxes</a>, <a href="/build">make your own box</a> or <a href="/customize">customize a gift</a>.</p>`}
+        <div>${c.length ? c.map((i, n) => `<div class="line"><div class="line-info"><b>${esc(i.name)}</b><br><small class="muted">${esc(i.detail || "")}${i.hasPhoto && !photos[i.uid] ? ` <span class="warn">Photo lost after page reload — remove and add again.</span>` : ""}</small></div><div class="line-act nowrap"><b>${rg(i.price, i.priceTo)}</b> <button class="btn sm ghost" type="button" data-del="${n}">Remove</button></div></div>`).join("") : `<div class="card empty-cart"><p class="muted" style="margin-bottom:16px">Your basket is empty.</p><div class="actions"><a class="btn" href="/gift-boxes">See gift boxes</a><a class="btn ghost" href="/customize">Customize a gift</a></div></div>`}
           ${c.length ? `<form id="order" class="card" style="margin-top:26px" novalidate>
             <h3>Your details</h3>
             <div class="f2"><div class="field"><label for="o-name">Your name</label><input id="o-name" name="name" required autocomplete="name"></div>
@@ -411,15 +419,31 @@
   const boxCats = () => [...new Set([...D.fillers.map(f => f.cat || "Other"), ...(D.addons.length ? ["Extras"] : [])])].sort((a, b) => (BOX_ORDER.indexOf(a) + 1 || 50) - (BOX_ORDER.indexOf(b) + 1 || 50));
 
   /* ---------- router (clean URLs) ---------- */
-  function route(push) {
+  function setMenu(open) {
+    const l = $("#links"), b = $("#menuBtn");
+    if (l) l.classList.toggle("open", open);
+    if (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "✕" : "☰"; b.setAttribute("aria-label", open ? "Close menu" : "Open menu"); }
+  }
+  function syncNav(key) {
+    document.querySelectorAll(".links a").forEach(a => {
+      const h = a.getAttribute("href");
+      const active = h === key || ((key === "/category" || key === "/product") && h === "/customize") || ((key === "/ready" || key === "/boxes" || key === "/gifts-and-hampers") && h === "/gift-boxes");
+      a.classList.toggle("on", active);
+      if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  function getRouteInfo() {
     let path = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/+$/, "") || "/";
     const moved = { "/finder": "/customize", "/corporate": "/customize", "/boxes": "/gift-boxes", "/build": "/gift-boxes", "/gifts-and-hampers": "/gift-boxes" };
     if (moved[path] || /^\/box\//.test(path)) { const to = moved[path] || "/gift-boxes"; history.replaceState(null, "", to); path = to; }
     const q = new URLSearchParams(location.search), parts = path.split("/").filter(Boolean);
-    const key = parts.length ? "/" + parts[0] : "/", rest = parts.slice(1);
+    return { path, q, key: parts.length ? "/" + parts[0] : "/", rest: parts.slice(1) };
+  }
+  function route(push) {
+    const { q, key, rest } = getRouteInfo();
     app.innerHTML = (pages[key] || notFound)(q, rest);
-    document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === key || (key === "/category" && a.getAttribute("href") === "/customize") || (key === "/box" && a.getAttribute("href") === "/build") || ((key === "/ready" || key === "/boxes" || key === "/gifts-and-hampers") && a.getAttribute("href") === "/gifts-and-hampers")));
-    $("#links").classList.remove("open");
+    syncNav(key);
+    setMenu(false);
     if (push !== false) window.scrollTo(0, 0);
     if (!window.__PRERENDER_ONLY__) { if (key === "/box" && rest[0]) initBuilder(q.get("from")); if (key === "/product") initProduct(rest[0]); bind(); }
   }
@@ -435,7 +459,6 @@
   /* ---------- product page: gallery + live preview ---------- */
   function initProduct(s) {
     const p = all().find(x => pslug(x) === s); if (!p) return;
-    document.querySelectorAll(".gal-thumbs button").forEach(b => b.onclick = () => { $("#galMain").src = b.dataset.g; document.querySelectorAll(".gal-thumbs button").forEach(x => x.classList.toggle("on", x === b)); });
     let img = null, photo = null;
     const getT = () => (($("#tx") || {}).value || "").trim();
     const draw = () => {};
@@ -624,7 +647,7 @@
     let cats = prefs[rel] || ["Gift Boxes", "Jewellery", "Frames"];
     if (occ.startsWith("Nikkah")) cats = ["Wedding & Nikkah", ...cats];
     const list = D.products.filter(p => cats.includes(p.cat) && (!p.price || p.price <= budget)).sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat)).slice(0, 6);
-    $("#ideas").innerHTML = `<h3>Ideas for ${esc(rel || "them")}${occ ? " · " + esc(occ) : ""}</h3>` + (list.length ? `<div class="grid prods">${list.map(p => card(p)).join("")}</div>` : `<p class="muted">Try a higher budget, or <a href="/build">build a custom box</a>.</p>`);
+    $("#ideas").innerHTML = `<h3>Ideas for ${esc(rel || "them")}${occ ? " · " + esc(occ) : ""}</h3>` + (list.length ? `<div class="grid prods">${list.map(p => card(p)).join("")}</div>` : `<p class="muted">Try a higher budget, or <a href="/gift-boxes">see our ready gift boxes</a>.</p>`);
   }
 
   /* ---------- chat ---------- */
@@ -635,17 +658,62 @@
     if (/track|status|order id|gh-/.test(t)) return "Open Track Order and enter your Order ID to see the status.";
     if (/bulk|corporate|company|office/.test(t)) return `For bulk or corporate gifts, message us on WhatsApp: wa.me/${D.whatsapp}`;
     if (/abroad|uk|usa|dubai|overseas|bahar/.test(t)) return "Yes! Order from anywhere — we deliver to your family in Pakistan.";
-    if (/idea|suggest|what.*give|kya doon|gift for/.test(t)) return "Pick a ready gift box, build your own box, or customize a gift with a name or photo. Need help? Message us on WhatsApp.";
+    if (/idea|suggest|what.*give|kya doon|gift for/.test(t)) return "Pick a ready gift box or customize a gift with a name or photo. For a custom gift box, message us on WhatsApp at 0313-0111349.";
     return `I can help with gifts, prices, delivery and orders. For anything else, WhatsApp us at 0313-0111349.`;
   };
   function chatSay(text, who) { const b = $("#chatBody"); b.insertAdjacentHTML("beforeend", `<div class="msg ${who}"></div>`); b.lastElementChild.textContent = text; b.scrollTop = b.scrollHeight; }
 
   /* ---------- events ---------- */
+  let userTouched = false;
   function bind() {
-    const ar = $("#addR"); if (ar) ar.onclick = () => {
-      const r = readyList().find(x => x.id === ar.dataset.r), box = byId(r.box), parts = rParts(r), t = ($("#rbText") || {}).value || "";
-      addCart({ type: "box", ready: r.id, box: box ? box.id : "", items: r.items.filter(id => D.fillers.some(f => f.id === id)), addons: r.items.filter(id => D.addons.some(f => f.id === id)), text: t, name: new RegExp(kindOf(r).split(" ").pop(), "i").test(r.name) ? r.name : `${r.name} ${kindOf(r).toLowerCase()}`, price: rTotal(r), priceTo: rTo(r), detail: [...[...new Set(parts)].map(x => { const n = parts.filter(y => y === x).length; return (n > 1 ? n + " × " : "") + x.name; }), t && `Message: ${t}`].filter(Boolean).join(", ") });
-    };
+    // Gallery thumbnails (works on both /product/* and /ready/*)
+    const galMain = $("#galMain");
+    if (galMain) {
+      document.querySelectorAll(".gal-thumbs button").forEach(b => b.onclick = () => {
+        userTouched = true;
+        galMain.src = b.dataset.g;
+        document.querySelectorAll(".gal-thumbs button").forEach(x => x.classList.toggle("on", x === b));
+      });
+    }
+    // Instant product search filter on /customize and /category/*
+    const search = $("#shopSearch"), grid = $("#prodGrid");
+    if (search && grid) {
+      const cards = [...grid.querySelectorAll(".prod")], cnt = $("#shopCount"), empty = $("#emptySearch"), clr = $("#clearSearch");
+      const applyFilter = () => {
+        const q = search.value.trim().toLowerCase();
+        if (q) userTouched = true;
+        let shown = 0;
+        cards.forEach(c => {
+          const hit = !q || (c.dataset.q || c.textContent.toLowerCase()).includes(q);
+          c.hidden = !hit;
+          if (hit) shown++;
+        });
+        if (cnt) cnt.textContent = `${shown} gift${shown === 1 ? "" : "s"}`;
+        if (empty) empty.hidden = shown > 0;
+      };
+      search.oninput = applyFilter;
+      if (clr) clr.onclick = () => { search.value = ""; applyFilter(); search.focus(); };
+      const activeTab = $(".tabs .tab.on");
+      if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+    }
+    // Ready box add-to-basket + WhatsApp card message sync
+    const ar = $("#addR");
+    if (ar) {
+      const rbText = $("#rbText"), waR = $("#waR");
+      if (rbText && waR) {
+        rbText.oninput = () => {
+          userTouched = true;
+          const r = readyList().find(x => x.id === ar.dataset.r); if (!r) return;
+          const msg = rbText.value.trim();
+          waR.href = askWa(`Assalam o Alaikum Gift Haveli 🎁, I want to order ${r.name} (${r.id}).${msg ? `\nCard message: ${msg}` : ""}`);
+        };
+      }
+      ar.onclick = () => {
+        const r = readyList().find(x => x.id === ar.dataset.r); if (!r) return;
+        const box = byId(r.box), parts = rParts(r), t = ($("#rbText") || {}).value || "";
+        addCart({ type: "box", ready: r.id, box: box ? box.id : "", items: r.items.filter(id => D.fillers.some(f => f.id === id)), addons: r.items.filter(id => D.addons.some(f => f.id === id)), text: t, name: new RegExp(kindOf(r).split(" ").pop(), "i").test(r.name) ? r.name : `${r.name} ${kindOf(r).toLowerCase()}`, price: rTotal(r), priceTo: rTo(r), detail: [...[...new Set(parts)].map(x => { const n = parts.filter(y => y === x).length; return (n > 1 ? n + " × " : "") + x.name; }), t && `Message: ${t}`].filter(Boolean).join(", ") });
+      };
+    }
     document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { B.cat = b.dataset.cat; document.querySelectorAll("[data-cat]").forEach(x => x.classList.toggle("on", x === b)); renderItems(); $("#bbItems").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
     const bt = $("#boxText"); if (bt) bt.oninput = renderStage;
     const ab = $("#addBox"); if (ab) ab.onclick = () => {
@@ -680,9 +748,21 @@
     }
   }
 
-  $("#menuBtn").onclick = () => $("#links").classList.toggle("open");
-  $("#chatFab").onclick = () => { const c = $("#chat"); c.hidden = !c.hidden; if (!c.hidden && !$("#chatBody").children.length) chatSay("Assalam o Alaikum! Welcome to Gift Haveli. How can I help you today?", "bot"); };
-  $("#chatClose").onclick = () => $("#chat").hidden = true;
+  function setChat(open) {
+    const c = $("#chat"), f = $("#chatFab");
+    if (c) c.hidden = !open;
+    if (f) f.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && !$("#chatBody").children.length) chatSay("Assalam o Alaikum! Welcome to Gift Haveli. How can I help you today?", "bot");
+  }
+  $("#menuBtn").onclick = () => setMenu(!$("#links").classList.contains("open"));
+  $("#chatFab").onclick = () => setChat($("#chat").hidden);
+  $("#chatClose").onclick = () => setChat(false);
+  document.addEventListener("click", e => {
+    if ($("#links").classList.contains("open") && !e.target.closest(".nav")) setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { setMenu(false); if (!$("#chat").hidden) setChat(false); }
+  });
   $("#chatForm").onsubmit = e => { e.preventDefault(); const v = $("#chatInput").value.trim(); if (!v) return; chatSay(v, "me"); $("#chatInput").value = ""; setTimeout(() => chatSay(chatReply(v), "bot"), 450); };
 
   function useCatalog(c) {
@@ -693,17 +773,36 @@
     const names = [...new Set(c.products.filter(inCustom).map(p => p.cat))].sort((a, b) => (D.catOrder.indexOf(a) + 1 || 99) - (D.catOrder.indexOf(b) + 1 || 99));
     D.categories = names.map(n => ({ id: slug(n), name: n, icon: catIcon(n) }));
   }
+  const catalogKey = c => { try { const x = { ...c }; delete x.updated; return JSON.stringify(x); } catch (e) { return ""; } };
+  const isEditing = () => userTouched || !!$("#bbItems") || !!$("#order") || !!(($("#tx") || {}).value || (($("#rbText") || {}).value) || (($("#tid") || {}).value) || (($("#shopSearch") || {}).value)) || (document.activeElement && app.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   async function load() {
+    let snapKey = "";
+    const initPath = getRouteInfo().path;
+    const hasPrerendered = app.innerHTML.trim().length > 0 && !["/cart", "/thanks", "/track"].includes(getRouteInfo().key);
     // 1) fast: catalogue snapshot saved with the site; 2) fresh: live from the sheet
-    try { const s = await (await fetch("/catalog.json", { cache: "no-cache" })).json(); useCatalog(s); ready = true; route(false); } catch (e) {}
+    try {
+      const s = await (await fetch("/catalog.json", { cache: "no-cache" })).json();
+      snapKey = catalogKey(s); useCatalog(s); ready = true;
+      const cur = getRouteInfo();
+      if (hasPrerendered && cur.path === initPath) { syncNav(cur.key); if (cur.key === "/product") initProduct(cur.rest[0]); bind(); }
+      else route(false);
+    } catch (e) {}
     try {
       const j = await (await fetch(D.api)).json(); if (!j.ok) throw new Error();
+      const liveKey = catalogKey(j.data);
       useCatalog(j.data); ready = true;
       const ok = store.get().filter(i => i.type === "box" || byId(i.id)); if (ok.length !== store.get().length) store.set(ok);
-      if (!$("#cv") && !$("#bbItems") && !$("#order")) route(false); // don't wipe what the customer is typing
+      if (liveKey !== snapKey && !isEditing()) route(false);
     } catch (e) { if (!ready) { loadErr = "We couldn't load our gifts right now. Please refresh, or message us on WhatsApp."; route(false); } }
   }
-  updCount(); if (!window.__PRERENDER_ONLY__) { route(false); load(); }
+  updCount();
+  if (!window.__PRERENDER_ONLY__) {
+    const { key } = getRouteInfo();
+    syncNav(key);
+    if (!app.innerHTML.trim() || ["/cart", "/thanks", "/track"].includes(key)) route(false);
+    else bind();
+    load();
+  }
   window.__gh = { route, useCatalog, ready: () => { ready = true; },
     // every page the build should save (used by build/prerender.js)
     urls: () => [...new Set(["/", "/gift-boxes", "/customize", "/track", "/cart", "/thanks", "/faq", "/about", "/contact", "/shipping-policy", "/refund-policy", "/privacy-policy", "/terms",

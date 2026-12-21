@@ -16,6 +16,7 @@
 <meta property="og:image" content="https://gifthaveli.com/hero-hamper.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json" id="ld-org">{"@context":"https://schema.org","@type":"Store","name":"Gift Haveli","alternateName":["GiftHaveli","Gift Haweli","گفٹ حویلی"],"url":"https://gifthaveli.com/","logo":"https://gifthaveli.com/logo.svg","image":"https://gifthaveli.com/hero-hamper.jpg","description":"Customized gifts, gift boxes with delivery all over Pakistan.","telephone":"+92 313 0111349","email":"thegifthaveli@gmail.com","areaServed":"PK","address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},"sameAs":["https://www.instagram.com/thegifthaveli/","https://www.facebook.com/profile.php?id=1046962381830489","https://www.tiktok.com/@gifthaveli","https://www.youtube.com/@GiftHaveli","https://www.pinterest.com/thegifthaveli/"]}</script>
@@ -25,46 +26,51 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a href="/" class="brand" aria-label="Gift Haveli home"><img src="/logo.svg" width="148" height="44" alt="Gift Haveli"></a>
-    <nav class="links" id="links">
+    <nav class="links" id="links" aria-label="Main navigation">
       <a href="/gift-boxes">Gift Boxes</a>
-      <a href="/customize" class="on">Customize</a>
+      <a href="/customize" class="on" aria-current="page">Customize</a>
       <a href="/track">Track Order</a>
     </nav>
     <a href="/cart" class="cart-btn" aria-label="Your gift basket">Basket <span id="cartCount">0</span></a>
-    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
   </div>
 </header>
 
 <main id="app"><section class="page-head"><div class="wrap"><p class="eyebrow">Customize</p><h1>Frames</h1><p class="muted" style="max-width:62ch">Photo frames printed with your photo and a name or message. Crystal, LED, neon and acrylic frames, delivered anywhere in Pakistan.</p></div></section>
       <section style="padding-bottom:70px"><div class="wrap">
+        <div class="shop-tools">
+          <div class="search-wrap"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg><input type="search" id="shopSearch" placeholder="Search mugs, lockets, lamps, Nikkah…" aria-label="Search customized gifts" autocomplete="off"></div>
+          <span class="muted shop-count" id="shopCount">13 gifts</span>
+        </div>
         <nav class="tabs" aria-label="Categories"><a class="tab " href="/customize">All</a><a class="tab " href="/category/gift-boxes">Gift Boxes</a><a class="tab " href="/category/mugs">Mugs</a><a class="tab on" href="/category/frames">Frames</a><a class="tab " href="/category/lamps">Lamps</a><a class="tab " href="/category/wedding-and-nikkah">Wedding &amp; Nikkah</a><a class="tab " href="/category/jewellery">Jewellery</a><a class="tab " href="/category/neon-signs">Neon Signs</a><a class="tab " href="/category/wall-decor">Wall Decor</a><a class="tab " href="/category/clocks">Clocks</a><a class="tab " href="/category/mens-gifts">Mens Gifts</a><a class="tab " href="/category/cushions">Cushions</a><a class="tab " href="/category/apparel">Apparel</a><a class="tab " href="/category/personal-accessories">Personal Accessories</a><a class="tab " href="/category/corporate-and-awards">Corporate &amp; Awards</a></nav>
-        <div class="grid prods"><a class="prod" href="/product/mini-photo-frame-bi-02"><div class="ph"><img src="/p/t/g/BI-02-1.webp" alt="Mini Photo Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/BI-02-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Mini Photo Frame</h3><span class="price">Rs 800</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/baby-frame"><div class="ph"><img src="/p/t/g/GH-021-1.webp" alt="Baby Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-021-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Baby Frame</h3><span class="price">Rs 1,600</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/car-crystal-frame"><div class="ph"><img src="/p/t/GH-022.webp" alt="Car Crystal Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/GH-022.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Car Crystal Frame</h3><span class="price">Rs 1,600</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/crystal-frame"><div class="ph"><img src="/p/t/g/GH-023-1.webp" alt="Crystal Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-023-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Crystal Frame</h3><span class="price">Rs 2,400</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/glowing-frame"><div class="ph"><img src="/p/t/g/GH-024-1.webp" alt="Glowing Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-024-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Glowing Frame</h3><span class="price">Rs 3,050</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/lcd-frame"><div class="ph"><img src="/p/t/GH-025.webp" alt="LCD Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/GH-025.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>LCD Frame</h3><span class="price">Rs 5,100</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/led-frame"><div class="ph"><img src="/p/t/g/GH-026-1.webp" alt="LED Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-026-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>LED Frame</h3><span class="price">Rs 3,400</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/magic-mirror"><div class="ph"><img src="/p/t/g/GH-027-1.webp" alt="Magic Mirror" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-027-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Magic Mirror</h3><span class="price">Rs 2,500</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/magnetic-acrylic-frame"><div class="ph"><img src="/p/t/g/GH-028-1.webp" alt="Magnetic Acrylic Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-028-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Magnetic Acrylic Frame</h3><span class="price">Rs 1,800</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/neon-frame"><div class="ph"><img src="/p/t/g/GH-029-1.webp" alt="Neon Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-029-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Neon Frame</h3><span class="price">Rs 5,350</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/oval-neon-frame"><div class="ph"><img src="/p/t/g/GH-030-1.webp" alt="Oval Neon Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-030-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Oval Neon Frame</h3><span class="price">Rs 5,350</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/photo-frame"><div class="ph"><img src="/p/t/g/GH-031-1.webp" alt="Photo Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-031-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Photo Frame</h3><span class="price">Rs 1,250</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a><a class="prod" href="/product/round-acrylic-table-frame"><div class="ph"><img src="/p/t/g/GH-032-1.webp" alt="Round Acrylic Table Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-032-1.jpg'"></div><div class="in">
-    <span class="tag">Frames</span><h3>Round Acrylic Table Frame</h3><span class="price">Rs 1,800</span>
-    <span class="btn sm" style="margin-top:auto">View</span></div></a></div>
+        <div class="grid prods" id="prodGrid"><a class="prod" href="/product/mini-photo-frame-bi-02" data-q="mini photo frame frames  add a photo"><div class="ph"><img src="/p/t/g/BI-02-1.webp" alt="Mini Photo Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/BI-02-1.jpg'"><span class="badge">Add a photo</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Mini Photo Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 800</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/baby-frame" data-q="baby frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-021-1.webp" alt="Baby Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-021-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Baby Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 1,600</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/car-crystal-frame" data-q="car crystal frame frames  photo + name"><div class="ph"><img src="/p/t/GH-022.webp" alt="Car Crystal Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/GH-022.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Car Crystal Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 1,600</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/crystal-frame" data-q="crystal frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-023-1.webp" alt="Crystal Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-023-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Crystal Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 2,400</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/glowing-frame" data-q="glowing frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-024-1.webp" alt="Glowing Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-024-1.jpg'"><span class="badge">Photo + name</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Glowing Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 3,050</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/lcd-frame" data-q="lcd frame frames  photo + name"><div class="ph"><img src="/p/t/GH-025.webp" alt="LCD Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/GH-025.jpg'"><span class="badge">Photo + name</span></div><div class="in">
+    <span class="tag">Frames</span><h3>LCD Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 5,100</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/led-frame" data-q="led frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-026-1.webp" alt="LED Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-026-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>LED Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 3,400</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/magic-mirror" data-q="magic mirror frames  photo + name"><div class="ph"><img src="/p/t/g/GH-027-1.webp" alt="Magic Mirror" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-027-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Magic Mirror</h3>
+    <div class="prod-foot"><span class="price">Rs 2,500</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/magnetic-acrylic-frame" data-q="magnetic acrylic frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-028-1.webp" alt="Magnetic Acrylic Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-028-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Magnetic Acrylic Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 1,800</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/neon-frame" data-q="neon frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-029-1.webp" alt="Neon Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-029-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Neon Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 5,350</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/oval-neon-frame" data-q="oval neon frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-030-1.webp" alt="Oval Neon Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-030-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Oval Neon Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 5,350</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/photo-frame" data-q="photo frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-031-1.webp" alt="Photo Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-031-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Photo Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 1,250</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a><a class="prod" href="/product/round-acrylic-table-frame" data-q="round acrylic table frame frames  photo + name"><div class="ph"><img src="/p/t/g/GH-032-1.webp" alt="Round Acrylic Table Frame" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/p/g/GH-032-1.jpg'"><span class="badge">Photo + name</span><span class="pcount" aria-hidden="true">5 photos</span></div><div class="in">
+    <span class="tag">Frames</span><h3>Round Acrylic Table Frame</h3>
+    <div class="prod-foot"><span class="price">Rs 1,800</span><span class="go-cta" aria-hidden="true">View →</span></div></div></a></div>
+        <div class="empty-search" id="emptySearch" hidden=""><p class="muted">No gifts matched your search.</p><button class="btn sm ghost" type="button" id="clearSearch">Show all gifts</button></div>
       </div></section></main>
 
 <footer class="foot">
@@ -93,14 +99,14 @@
 </footer>
 
 <!-- Chat -->
-<button class="chat-fab" id="chatFab" aria-label="Chat with us">Need help?</button>
+<button class="chat-fab" id="chatFab" type="button" aria-label="Chat with us" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span class="chat-fab-txt">Need help?</span></button>
 <section class="chat" id="chat" hidden="">
-  <div class="chat-head"><strong>Gift Haveli</strong><span>Usually replies in a minute</span><button id="chatClose" aria-label="Close chat">×</button></div>
+  <div class="chat-head"><strong>Gift Haveli</strong><span>Usually replies in a minute</span><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
   <div class="chat-body" id="chatBody"></div>
-  <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask about gifts, prices, delivery…" autocomplete="off"><button>Send</button></form>
+  <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask about gifts, prices, delivery…" autocomplete="off"><button type="submit">Send</button></form>
 </section>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/data.js"></script>
 <script src="/app.js"></script>
 
